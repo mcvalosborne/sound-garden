@@ -8,9 +8,13 @@
  * and the word appears in beads with its spelling glowing. The same thing
  * happens for a right or a wrong tap: no score, no sound effect, no
  * failure state, no praise.
+ *
+ * The child can tap a branch's tag, or drag the word onto it. Letting go
+ * anywhere else just glides the word back.
  */
 import { browserEnv, prepareWord, type AudioEnv } from "./audio.ts";
 import { displayGrapheme, type Plant } from "./data/types.ts";
+import { makeDraggable } from "./drag.ts";
 import type { PlantView } from "./plant.ts";
 import { renderBeads } from "./wordcard.ts";
 
@@ -112,6 +116,7 @@ export function attachSort(
   let current: SortItem | null = null;
   let answered = false;
   let speak: (() => void) | null = null;
+  let stopDrag: (() => void) | null = null;
   play.addEventListener("click", () => speak?.());
 
   function show(item: SortItem) {
@@ -119,8 +124,19 @@ export function attachSort(
     answered = false;
     view.closeBranch();
     const word = plant.branches[item.branch].words[item.word];
-    wordSlot.replaceChildren(document.createTextNode(word.word));
+    // The word sits on a chip the child can drag onto a branch.
+    const chip = document.createElement("span");
+    chip.className = "sort-chip";
+    chip.textContent = word.word;
+    wordSlot.replaceChildren(chip);
     wordSlot.classList.remove("has-beads");
+    stopDrag?.();
+    stopDrag = makeDraggable(chip, {
+      enabled: () => !answered,
+      targetAt: (x, y) =>
+        document.elementFromPoint(x, y)?.closest<HTMLElement>(".tag:not([hidden])") ?? null,
+      onDrop: () => answer(),
+    });
     wordSlot.setAttribute("aria-label", word.word);
     message.textContent = "Which branch does it grow on?";
     nextBtn.hidden = true;
@@ -142,6 +158,8 @@ export function attachSort(
     const word = branch.words[current.word];
     // Same result for a right or a wrong tap: show where the word grows.
     view.openBranch(current.branch, { chosen: current.word });
+    stopDrag?.();
+    stopDrag = null;
     wordSlot.replaceChildren(renderBeads(word));
     wordSlot.classList.add("has-beads");
     message.textContent = `${word.word} grows on the ${displayGrapheme(branch.grapheme)} branch.`;
@@ -167,6 +185,8 @@ export function attachSort(
     panel.hidden = true;
     leaf.hidden = false;
     current = null;
+    stopDrag?.();
+    stopDrag = null;
     leaf.focus({ preventScroll: true });
   }
 
@@ -188,6 +208,7 @@ export function attachSort(
   return {
     destroy() {
       document.removeEventListener("keydown", onKey, true);
+      stopDrag?.();
       leaf.remove();
       panel.remove();
     },

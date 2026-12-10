@@ -99,3 +99,71 @@ test('keyboard only: leaf → pick a branch → next word', async ({ page }) => 
   await page.keyboard.press('Enter');
   await expect(tag(page, 'ai')).toBeFocused();
 });
+
+/** Centre of an element once it has stopped moving (the camera glides when the panel opens). */
+async function centre(page: Page, selector: string | ReturnType<Page['locator']>) {
+  const loc = typeof selector === 'string' ? page.locator(selector) : selector;
+  let last = '';
+  for (let i = 0; i < 40; i++) {
+    const box = (await loc.boundingBox())!;
+    const now = `${Math.round(box.x)},${Math.round(box.y)}`;
+    if (now === last) return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    last = now;
+    await page.waitForTimeout(100);
+  }
+  throw new Error('element never stopped moving');
+}
+
+/** Drag with real touch events (Chromium only), the way a finger on an iPad does. */
+async function touchDrag(page: Page, from: { x: number; y: number }, to: { x: number; y: number }) {
+  const cdp = await page.context().newCDPSession(page);
+  const point = (p: { x: number; y: number }) => [{ x: p.x, y: p.y, id: 1 }];
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: point(from) });
+  for (let i = 1; i <= 12; i++) {
+    const p = { x: from.x + ((to.x - from.x) * i) / 12, y: from.y + ((to.y - from.y) * i) / 12 };
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: point(p) });
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+}
+
+test.describe('dragging the word onto a branch', () => {
+  test('drag by mouse onto a wrong branch shows where it grows', async ({ page }) => {
+    const { word, right } = await start(page);
+    const from = await centre(page, '.sort-chip');
+    const to = await centre(page, tag(page, right === 'ey' ? 'ai' : 'ey'));
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(to.x, to.y, { steps: 12 });
+    await expect(page.locator('.tag.is-drop-target')).toHaveCount(1);
+    await page.mouse.up();
+    await expectShown(page, word, right);
+    await expect(page.locator('.drag-ghost')).toHaveCount(0);
+  });
+
+  test('drag by touch onto the right branch', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'touch events sent through Chromium');
+    const { word, right } = await start(page);
+    await touchDrag(page, await centre(page, '.sort-chip'), await centre(page, tag(page, right)));
+    await expectShown(page, word, right);
+  });
+
+  test('letting go on bare ground glides the word back, with no answer', async ({ page }) => {
+    const { word } = await start(page);
+    const from = await centre(page, '.sort-chip');
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(from.x, from.y - 200, { steps: 10 });
+    await page.mouse.up();
+    await expect(page.locator('.drag-ghost')).toHaveCount(0);
+    await expect(page.locator('.sort-chip')).toHaveText(word);
+    await expect(page.locator('.flowers:not([hidden])')).toHaveCount(0);
+    await expect(page.locator('.sort-message')).toHaveText('Which branch does it grow on?');
+  });
+
+  test('a short press on the word is not a drag', async ({ page }) => {
+    await start(page);
+    await page.locator('.sort-chip').click();
+    await expect(page.locator('.drag-ghost')).toHaveCount(0);
+    await expect(page.locator('.sort-next')).toBeHidden();
+  });
+});

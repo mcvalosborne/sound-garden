@@ -871,3 +871,39 @@ button.garden-plant:hover .garden-phoneme {
     font-size: 19px;
   }
 }
+
+/* ---------- Dragging a word onto a branch ---------- */
+
+.sort-chip {
+  display: inline-block;
+  padding: 0.04em 0.22em 0.1em;
+  border: var(--line) solid var(--ink-soft);
+  border-radius: 0.3em;
+  background: #fbf7ec;
+  box-shadow: 0 2px 0 rgba(46, 52, 39, 0.15);
+}
+.is-draggable {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.is-draggable.is-lifted {
+  opacity: 0.25;
+}
+.drag-ghost {
+  cursor: grabbing;
+  opacity: 0.88;
+  box-shadow: 0 10px 24px rgba(46, 52, 39, 0.22);
+  transform-origin: center;
+}
+/* A tag the word is held over. */
+.tag.is-drop-target::before {
+  background: var(--ochre-wash);
+  border-color: var(--earth);
+  transform: scale(1.08);
+}
+.tag::before {
+  transition: transform 200ms var(--ease), background-color 200ms var(--ease);
+}
