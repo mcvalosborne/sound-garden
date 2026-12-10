@@ -907,3 +907,204 @@ button.garden-plant:hover .garden-phoneme {
 .tag::before {
   transition: transform 200ms var(--ease), background-color 200ms var(--ease);
 }
+
+/* ---------- "Odd one out" ---------- */
+
+.odd-leaf {
+  position: absolute;
+  right: 16px;
+  bottom: 80px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 18px 0 12px;
+  border: var(--line) solid var(--moss);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--moss);
+  font-size: 22px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.odd-leaf svg {
+  width: 30px;
+  height: 30px;
+}
+.odd-icon-a {
+  fill: #c9958a;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.odd-icon-b {
+  fill: #7d9c93;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+/* One activity at a time: hide both corner buttons while either runs. */
+.plant-view.is-sorting .odd-leaf,
+.plant-view.is-odd .odd-leaf,
+.plant-view.is-odd .sort-leaf {
+  display: none;
+}
+
+.odd-panel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'prompt actions' 'cards actions' 'message actions';
+  align-items: center;
+  gap: 8px 24px;
+  padding: 16px 24px 20px;
+  border-top: var(--line) solid var(--sage);
+  background: rgba(243, 238, 226, 0.92);
+  animation: fade-in var(--slow) var(--ease);
+}
+.odd-prompt,
+.odd-message {
+  margin: 0;
+  font-size: 26px;
+  color: var(--ink-soft);
+}
+.odd-prompt {
+  grid-area: prompt;
+}
+.odd-message {
+  grid-area: message;
+  min-height: 1.3em;
+}
+.odd-cards {
+  grid-area: cards;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+}
+.odd-card {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.odd-word {
+  min-width: 140px;
+  min-height: 84px;
+  padding: 6px 22px 10px;
+  border: var(--line) solid var(--ink-soft);
+  border-radius: 14px;
+  background: #fbf7ec;
+  color: var(--ink);
+  font: inherit;
+  font-size: 52px;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 144;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 2px 0 rgba(46, 52, 39, 0.15);
+}
+.odd-word:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.odd-word.has-beads {
+  padding: 8px 12px;
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+}
+.odd-word.has-beads .beads {
+  font-size: 36px;
+}
+/* The odd word's spelling glows in its own plant's colour. */
+.odd-word.is-odd .bead.is-target {
+  border-color: #4f7268;
+  background: #d5e3dc;
+  box-shadow: 0 0 0.2em rgba(79, 114, 104, 0.5);
+}
+/* The child's pick: a ring, the same for a right or a wrong pick. */
+.odd-word.is-chosen {
+  border-color: var(--earth);
+  box-shadow: 0 0 0 3px var(--ochre-wash);
+}
+.odd-sound {
+  min-height: 1.2em;
+  font-size: 24px;
+  color: var(--ink-soft);
+}
+.odd-hear,
+.odd-next,
+.odd-done {
+  min-height: 52px;
+  padding: 0 22px;
+  border: var(--line) solid var(--moss);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--moss);
+  font-size: 22px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.odd-hear {
+  min-height: 48px;
+  font-size: 20px;
+}
+.odd-actions {
+  grid-area: actions;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.odd-next {
+  background: var(--moss);
+  color: var(--paper);
+}
+.odd-done {
+  border-color: var(--ink-soft);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 640px) {
+  .odd-leaf {
+    right: 12px;
+    bottom: 74px;
+    font-size: 19px;
+  }
+  .odd-panel {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'prompt' 'cards' 'message' 'actions';
+    padding: 12px 16px 16px;
+  }
+  .odd-prompt,
+  .odd-message {
+    font-size: 21px;
+  }
+  .odd-cards {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .odd-card {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    justify-items: start;
+    align-items: center;
+    column-gap: 12px;
+  }
+  .odd-card .odd-sound {
+    grid-row: 2;
+    grid-column: 1;
+    font-size: 19px;
+  }
+  .odd-card .odd-hear {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .odd-word {
+    min-height: 64px;
+    font-size: 40px;
+  }
+  .odd-word.has-beads .beads {
+    font-size: 30px;
+  }
+  .odd-actions {
+    flex-direction: row;
+  }
+}

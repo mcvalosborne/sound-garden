@@ -3,6 +3,7 @@ import { plants } from "./data/plants.ts";
 import type { Plant } from "./data/types.ts";
 import { mountGarden } from "./garden.ts";
 import { mountPlant } from "./plant.ts";
+import { attachOddOneOut } from "./oddone.ts";
 import { attachSort } from "./sort.ts";
 
 /*
@@ -82,8 +83,12 @@ function showPlant(plant: Plant, entering: boolean) {
     entering: entering && !reducedMotion(),
   });
   const sort = attachSort(view, plant);
+  // Odd one out needs another grown plant to take the odd word from.
+  const others = plants.filter((p) => p.id !== plant.id && p.status === "ready");
+  const odd = others.length ? attachOddOneOut(view, plant, others) : null;
   app.append(view.element);
   destroyCurrent = () => {
+    odd?.destroy();
     sort.destroy();
     view.destroy();
   };
