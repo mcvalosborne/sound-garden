@@ -2,6 +2,291 @@
   "id": "ee",
   "phoneme": "/ee/",
   "label": "ee as in tree",
-  "status": "growing",
-  "branches": []
+  "status": "ready",
+  "branches": [
+    {
+      "grapheme": "ee",
+      "words": [
+        {
+          "word": "tree",
+          "segments": [
+            { "idx": [0], "phoneme": "/t/" },
+            { "idx": [1], "phoneme": "/r/" },
+            { "idx": [2, 3], "phoneme": "/ee/", "target": true }
+          ]
+        },
+        {
+          "word": "bee",
+          "segments": [
+            { "idx": [0], "phoneme": "/b/" },
+            { "idx": [1, 2], "phoneme": "/ee/", "target": true }
+          ]
+        },
+        {
+          "word": "feet",
+          "segments": [
+            { "idx": [0], "phoneme": "/f/" },
+            { "idx": [1, 2], "phoneme": "/ee/", "target": true },
+            { "idx": [3], "phoneme": "/t/" }
+          ]
+        },
+        {
+          "word": "sheep",
+          "segments": [
+            { "idx": [0, 1], "phoneme": "/sh/" },
+            { "idx": [2, 3], "phoneme": "/ee/", "target": true },
+            { "idx": [4], "phoneme": "/p/" }
+          ]
+        },
+        {
+          "word": "seed",
+          "segments": [
+            { "idx": [0], "phoneme": "/s/" },
+            { "idx": [1, 2], "phoneme": "/ee/", "target": true },
+            { "idx": [3], "phoneme": "/d/" }
+          ]
+        },
+        {
+          "word": "green",
+          "segments": [
+            { "idx": [0], "phoneme": "/g/" },
+            { "idx": [1], "phoneme": "/r/" },
+            { "idx": [2, 3], "phoneme": "/ee/", "target": true },
+            { "idx": [4], "phoneme": "/n/" }
+          ]
+        },
+        {
+          "word": "sleep",
+          "segments": [
+            { "idx": [0], "phoneme": "/s/" },
+            { "idx": [1], "phoneme": "/l/" },
+            { "idx": [2, 3], "phoneme": "/ee/", "target": true },
+            { "idx": [4], "phoneme": "/p/" }
+          ]
+        },
+        {
+          "word": "three",
+          "segments": [
+            { "idx": [0, 1], "phoneme": "/th/" },
+            { "idx": [2], "phoneme": "/r/" },
+            { "idx": [3, 4], "phoneme": "/ee/", "target": true }
+          ]
+        }
+      ]
+    },
+    {
+      "grapheme": "ea",
+      "words": [
+        {
+          "word": "sea",
+          "segments": [
+            { "idx": [0], "phoneme": "/s/" },
+            { "idx": [1, 2], "phoneme": "/ee/", "target": true }
+          ]
+        },
+        {
+          "word": "tea",
+          "segments": [
+            { "idx": [0], "phoneme": "/t/" },
+            { "idx": [1, 2], "phoneme": "/ee/", "target": true }
+          ]
+        },
+        {
+          "word": "leaf",
+          "segments": [
+            { "idx": [0], "phoneme": "/l/" },
+            { "idx": [1, 2], "phoneme": "/ee/", "target": true },
+            { "idx": [3], "phoneme": "/f/" }
+          ]
+        },
+        {
+          "word": "eat",
+          "segments": [
+            { "idx": [0, 1], "phoneme": "/ee/", "target": true },
+            { "idx": [2], "phoneme": "/t/" }
+          ]
+        },
+        {
+          "word": "beach",
+          "segments": [
+            { "idx": [0], "phoneme": "/b/" },
+            { "idx": [1, 2], "phoneme": "/ee/", "target": true },
+            { "idx": [3, 4], "phoneme": "/ch/" }
+          ]
+        },
+        {
+          "word": "peach",
+          "segments": [
+            { "idx": [0], "phoneme": "/p/" },
+            { "idx": [1, 2], "phoneme": "/ee/", "target": true },
+            { "idx": [3, 4], "phoneme": "/ch/" }
+          ]
+        },
+        {
+          "word": "dream",
+          "segments": [
+            { "idx": [0], "phoneme": "/d/" },
+            { "idx": [1], "phoneme": "/r/" },
+            { "idx": [2, 3], "phoneme": "/ee/", "target": true },
+            { "idx": [4], "phoneme": "/m/" }
+          ]
+        },
+        {
+          "word": "seal",
+          "segments": [
+            { "idx": [0], "phoneme": "/s/" },
+            { "idx": [1, 2], "phoneme": "/ee/", "target": true },
+            { "idx": [3], "phoneme": "/l/" }
+          ]
+        }
+      ]
+    },
+    {
+      "grapheme": "e_e",
+      "words": [
+        {
+          "word": "these",
+          "segments": [
+            { "idx": [0, 1], "phoneme": "/th/" },
+            { "idx": [2, 4], "phoneme": "/ee/", "target": true },
+            { "idx": [3], "phoneme": "/z/" }
+          ]
+        },
+        {
+          "word": "theme",
+          "segments": [
+            { "idx": [0, 1], "phoneme": "/th/" },
+            { "idx": [2, 4], "phoneme": "/ee/", "target": true },
+            { "idx": [3], "phoneme": "/m/" }
+          ]
+        },
+        {
+          "word": "Pete",
+          "segments": [
+            { "idx": [0], "phoneme": "/p/" },
+            { "idx": [1, 3], "phoneme": "/ee/", "target": true },
+            { "idx": [2], "phoneme": "/t/" }
+          ]
+        },
+        {
+          "word": "complete",
+          "segments": [
+            { "idx": [0], "phoneme": "/k/" },
+            { "idx": [1], "phoneme": "schwa" },
+            { "idx": [2], "phoneme": "/m/" },
+            { "idx": [3], "phoneme": "/p/" },
+            { "idx": [4], "phoneme": "/l/" },
+            { "idx": [5, 7], "phoneme": "/ee/", "target": true },
+            { "idx": [6], "phoneme": "/t/" }
+          ]
+        }
+      ]
+    },
+    {
+      "grapheme": "y",
+      "words": [
+        {
+          "word": "happy",
+          "segments": [
+            { "idx": [0], "phoneme": "/h/" },
+            { "idx": [1], "phoneme": "/a/" },
+            { "idx": [2, 3], "phoneme": "/p/" },
+            { "idx": [4], "phoneme": "/ee/", "target": true }
+          ]
+        },
+        {
+          "word": "funny",
+          "segments": [
+            { "idx": [0], "phoneme": "/f/" },
+            { "idx": [1], "phoneme": "/u/" },
+            { "idx": [2, 3], "phoneme": "/n/" },
+            { "idx": [4], "phoneme": "/ee/", "target": true }
+          ]
+        },
+        {
+          "word": "sunny",
+          "segments": [
+            { "idx": [0], "phoneme": "/s/" },
+            { "idx": [1], "phoneme": "/u/" },
+            { "idx": [2, 3], "phoneme": "/n/" },
+            { "idx": [4], "phoneme": "/ee/", "target": true }
+          ]
+        },
+        {
+          "word": "puppy",
+          "segments": [
+            { "idx": [0], "phoneme": "/p/" },
+            { "idx": [1], "phoneme": "/u/" },
+            { "idx": [2, 3], "phoneme": "/p/" },
+            { "idx": [4], "phoneme": "/ee/", "target": true }
+          ]
+        },
+        {
+          "word": "teddy",
+          "segments": [
+            { "idx": [0], "phoneme": "/t/" },
+            { "idx": [1], "phoneme": "/e/" },
+            { "idx": [2, 3], "phoneme": "/d/" },
+            { "idx": [4], "phoneme": "/ee/", "target": true }
+          ]
+        },
+        {
+          "word": "jelly",
+          "segments": [
+            { "idx": [0], "phoneme": "/j/" },
+            { "idx": [1], "phoneme": "/e/" },
+            { "idx": [2, 3], "phoneme": "/l/" },
+            { "idx": [4], "phoneme": "/ee/", "target": true }
+          ]
+        }
+      ]
+    },
+    {
+      "grapheme": "ie",
+      "words": [
+        {
+          "word": "field",
+          "segments": [
+            { "idx": [0], "phoneme": "/f/" },
+            { "idx": [1, 2], "phoneme": "/ee/", "target": true },
+            { "idx": [3], "phoneme": "/l/" },
+            { "idx": [4], "phoneme": "/d/" }
+          ]
+        },
+        {
+          "word": "chief",
+          "segments": [
+            { "idx": [0, 1], "phoneme": "/ch/" },
+            { "idx": [2, 3], "phoneme": "/ee/", "target": true },
+            { "idx": [4], "phoneme": "/f/" }
+          ]
+        },
+        {
+          "word": "thief",
+          "segments": [
+            { "idx": [0, 1], "phoneme": "/th/" },
+            { "idx": [2, 3], "phoneme": "/ee/", "target": true },
+            { "idx": [4], "phoneme": "/f/" }
+          ]
+        },
+        {
+          "word": "shield",
+          "segments": [
+            { "idx": [0, 1], "phoneme": "/sh/" },
+            { "idx": [2, 3], "phoneme": "/ee/", "target": true },
+            { "idx": [4], "phoneme": "/l/" },
+            { "idx": [5], "phoneme": "/d/" }
+          ]
+        },
+        {
+          "word": "piece",
+          "segments": [
+            { "idx": [0], "phoneme": "/p/" },
+            { "idx": [1, 2], "phoneme": "/ee/", "target": true },
+            { "idx": [3, 4], "phoneme": "/s/" }
+          ]
+        }
+      ]
+    }
+  ]
 }

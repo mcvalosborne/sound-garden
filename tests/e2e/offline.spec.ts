@@ -29,7 +29,7 @@ test.describe('offline after one visit', () => {
     expect(await page.evaluate(() => document.fonts.check('40px Fraunces'))).toBe(true);
 
     // Garden → plant → branch → word card, with the recorded clip.
-    await page.locator('button.garden-plant').click();
+    await page.locator('[data-plant="ai"] button.garden-plant').click();
     await page.locator('.tag', { hasText: /^a-e$/ }).click();
     await page.locator('.flower', { hasText: /^cake$/ }).click();
     const play = page.locator('.card-play');

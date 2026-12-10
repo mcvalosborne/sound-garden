@@ -47,3 +47,44 @@ they
 grey
 prey
 obey
+
+# /ee/ — ee
+tree
+bee
+feet
+sheep
+seed
+green
+sleep
+three
+
+# /ee/ — ea
+sea
+tea
+leaf
+eat
+beach
+peach
+dream
+seal
+
+# /ee/ — e_e
+these
+theme
+pete
+complete
+
+# /ee/ — y
+happy
+funny
+sunny
+puppy
+teddy
+jelly
+
+# /ee/ — ie
+field
+chief
+thief
+shield
+piece

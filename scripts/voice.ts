@@ -12,7 +12,7 @@
  * plant data, so it can never make an isolated phoneme.
  */
 
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
 
@@ -130,7 +130,11 @@ if (command === "voices") {
 } else if (command === "words") {
   // Named voices the app can use: one folder each under public/audio/.
   // Keep in step with VOICES in src/audio.ts.
-  const names = args.length ? args : Object.keys(APP_VOICES);
+  // Existing clips are kept (they may have passed the listening check);
+  // pass --force to remake them.
+  const force = args.includes("--force");
+  const named = args.filter((a) => a !== "--force");
+  const names = named.length ? named : Object.keys(APP_VOICES);
   const review: string[] = [];
   for (const name of names) {
     const voiceId = APP_VOICES[name];
@@ -139,11 +143,13 @@ if (command === "voices") {
     mkdirSync(outDir, { recursive: true });
     let total = 0;
     for (const word of known) {
+      const file = join(outDir, `${word.toLowerCase()}.mp3`);
+      if (!force && existsSync(file)) continue;
       const size = await speakWord(voiceId, word, join(outDir, `${word.toLowerCase()}.mp3`));
       total += size;
       console.log(`${name}: ${word} (${Math.round(size / 1024)} KB)`);
     }
-    console.log(`${name}: ${known.size} clips, ${Math.round(total / 1024)} KB\n`);
+    console.log(`${name}: new clips ${Math.round(total / 1024)} KB\n`);
   }
   // A page for the listening check: every word, every voice, side by side.
   for (const word of known) {
