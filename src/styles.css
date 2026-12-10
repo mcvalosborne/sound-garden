@@ -1246,3 +1246,101 @@ strong.sort-prompt-word {
     height: 16px;
   }
 }
+
+/* ---------- For teachers ---------- */
+
+/* Quiet, so it reads as the adult's corner rather than part of the garden. */
+.teachers-open {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 3;
+  min-height: 48px;
+  padding: 0 18px;
+  border: var(--line) solid var(--sage);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 18px;
+  font-style: italic;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.teachers-open:hover {
+  border-color: var(--moss);
+  color: var(--moss);
+}
+
+.teachers-dialog {
+  width: min(640px, calc(100% - 32px));
+  max-height: calc(100% - 48px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  border: var(--line) solid var(--ink-soft);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--sage), 0 18px 40px rgba(46, 52, 39, 0.18);
+}
+.teachers-dialog[open] {
+  animation: card-open var(--slow) var(--ease);
+}
+.teachers-dialog::backdrop {
+  background: rgba(46, 52, 39, 0.28);
+}
+.teachers-sheet {
+  position: relative;
+  padding: 28px 32px 32px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.teachers-sheet h2 {
+  margin: 0 48px 4px 0;
+  font-size: 32px;
+  font-weight: 500;
+}
+.teachers-sheet h3 {
+  margin: 22px 0 6px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--moss);
+}
+.teachers-sheet p {
+  margin: 6px 0;
+}
+.teachers-lede {
+  color: var(--ink-soft);
+}
+.teachers-sheet ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.teachers-sheet li + li {
+  margin-top: 4px;
+}
+.teachers-sheet code {
+  padding: 0 0.25em;
+  border-radius: 4px;
+  background: var(--paper-deep);
+  font-size: 0.9em;
+}
+.teachers-plants {
+  list-style: none;
+  padding-left: 0 !important;
+}
+
+@media (max-width: 640px) {
+  .teachers-open {
+    right: 12px;
+    bottom: 12px;
+    font-size: 16px;
+  }
+  .teachers-sheet {
+    padding: 22px 20px 24px;
+    font-size: 17px;
+  }
+  .teachers-sheet h2 {
+    font-size: 26px;
+  }
+}

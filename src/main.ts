@@ -5,6 +5,7 @@ import { mountGarden } from "./garden.ts";
 import { mountPlant } from "./plant.ts";
 import { attachOddOneOut } from "./oddone.ts";
 import { attachSort } from "./sort.ts";
+import { mountTeachers } from "./teachers.ts";
 
 /*
  * Two views, garden and plant, with the URL hash as the route: "" is the
@@ -47,8 +48,13 @@ function showGarden(returningFrom?: string) {
   destroyCurrent();
   document.title = "Sound Garden";
   const garden = mountGarden(plants, { onOpen: (plant) => enterPlant(plant) });
+  const teachers = mountTeachers(plants);
+  garden.element.append(teachers.element);
   app.append(garden.element);
-  destroyCurrent = garden.destroy;
+  destroyCurrent = () => {
+    teachers.destroy();
+    garden.destroy();
+  };
 
   const slot = returningFrom ? garden.slot(returningFrom) : undefined;
   if (slot && !reducedMotion()) {
