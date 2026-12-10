@@ -1344,3 +1344,23 @@ strong.sort-prompt-word {
     font-size: 26px;
   }
 }
+
+/* Signature, bottom left of the garden: plain text, no link a child could follow out. */
+.credit {
+  position: fixed;
+  left: 18px;
+  bottom: 26px;
+  margin: 0;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-soft);
+  opacity: 0.8;
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .credit {
+    left: 14px;
+    bottom: 24px;
+    font-size: 14px;
+  }
+}

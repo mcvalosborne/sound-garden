@@ -49,7 +49,10 @@ function showGarden(returningFrom?: string) {
   document.title = "Sound Garden";
   const garden = mountGarden(plants, { onOpen: (plant) => enterPlant(plant) });
   const teachers = mountTeachers(plants);
-  garden.element.append(teachers.element);
+  const credit = document.createElement("p");
+  credit.className = "credit";
+  credit.textContent = "Made by @mcval";
+  garden.element.append(teachers.element, credit);
   app.append(garden.element);
   destroyCurrent = () => {
     teachers.destroy();

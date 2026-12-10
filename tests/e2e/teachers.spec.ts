@@ -40,3 +40,20 @@ test('"For teachers" is on the garden only, not inside a plant', async ({ page }
   await expect(page.locator('.tag')).toHaveCount(5);
   await expect(page.getByRole('button', { name: 'For teachers' })).toHaveCount(0);
 });
+
+test('the garden is signed bottom left, clear of the plants', async ({ page }) => {
+  await page.goto('/');
+  const credit = page.locator('.credit');
+  await expect(credit).toHaveText('Made by @mcval');
+  const box = (await credit.boundingBox())!;
+  const vp = page.viewportSize()!;
+  expect(box.x).toBeLessThan(40);
+  expect(box.y + box.height).toBeGreaterThan(vp.height - 50);
+  for (const marker of await page.locator('.garden-marker').all()) {
+    const m = (await marker.boundingBox())!;
+    const overlaps =
+      m.x < box.x + box.width && box.x < m.x + m.width &&
+      m.y < box.y + box.height && box.y < m.y + m.height;
+    expect(overlaps).toBe(false);
+  }
+});
