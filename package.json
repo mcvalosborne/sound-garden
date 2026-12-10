@@ -1,0 +1,24 @@
+{
+  "name": "sound-garden",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A calm, illustrated phonics reference: one plant per vowel sound, one branch per spelling.",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run validate && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "validate": "node scripts/validate-data.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "voice": "node --env-file=.env scripts/voice.ts"
+  },
+  "devDependencies": {
+    "@elevenlabs/elevenlabs-js": "^2.82.0",
+    "@playwright/test": "^1.65.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

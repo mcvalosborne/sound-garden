@@ -1,0 +1,49 @@
+# Allowed words for Sound Garden.
+#
+# Every word in a plant file must be on this list (validator rule 4).
+# Add a word only if it is common, concrete where possible, and safe for a
+# 4 to 6 year old. One word per line, lowercase. Lines starting with # are notes.
+#
+# Reviewed with the /ai/ plant. Words still to be confirmed by a phonics lead
+# are listed in README.md under "Open questions for the phonics check".
+
+# /ai/ — ai
+rain
+train
+paint
+snail
+wait
+tail
+chain
+sail
+
+# /ai/ — ay
+play
+day
+stay
+tray
+spray
+say
+may
+
+# /ai/ — a_e
+cake
+make
+snake
+plate
+game
+gate
+name
+wave
+
+# /ai/ — eigh
+eight
+weigh
+sleigh
+weight
+
+# /ai/ — ey
+they
+grey
+prey
+obey

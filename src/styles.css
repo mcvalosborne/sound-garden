@@ -1,0 +1,873 @@
+/* Sound Garden — Victorian botanical plate: paper ground, ink lines, muted greens and earth. */
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f3eee2;
+  --paper-deep: #e9e1cf;
+  --ink: #2e3427;
+  --ink-soft: #5b6151;
+  --moss: #55663f;
+  --sage: #8c9a74;
+  --earth: #8a6a48;
+  --ochre: #c49a3c;
+  --ochre-wash: #f0dfae;
+  --line: 1.6px;
+  --serif: 'Fraunces', 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --slow: 420ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.has-card {
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--earth);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Word card ---------- */
+
+.card-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(46, 52, 39, 0.28);
+  animation: fade-in var(--slow) var(--ease);
+  z-index: 10;
+}
+
+.card {
+  position: relative;
+  width: min(640px, 100%);
+  padding: 64px 32px 36px;
+  background: var(--paper);
+  border: var(--line) solid var(--ink-soft);
+  border-radius: 6px;
+  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--sage), 0 18px 40px rgba(46, 52, 39, 0.18);
+  text-align: center;
+  animation: card-open var(--slow) var(--ease);
+}
+
+.card-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.card-close svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.card-close:hover svg {
+  stroke: var(--ink);
+}
+
+/* Beads: one grid column per letter. Row 1 holds split-digraph bridges, row 2 the beads. */
+.beads {
+  display: inline-grid;
+  grid-template-rows: 0.55em auto;
+  column-gap: 0.14em;
+  align-items: end;
+  font-size: clamp(56px, 13vw, 104px);
+  font-weight: 500;
+  font-variation-settings: 'opsz' 144;
+  line-height: 1;
+  margin: 0 auto;
+}
+
+.bead {
+  grid-row: 2;
+  display: block;
+  min-width: 0.9em;
+  padding: 0.08em 0.16em 0.16em;
+  border: var(--line) solid var(--ink-soft);
+  border-radius: 0.5em;
+  background: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.02em;
+}
+
+.bead.is-target {
+  border-color: var(--earth);
+  background: var(--ochre-wash);
+  box-shadow: 0 0 0.2em rgba(196, 154, 60, 0.55);
+  animation: glow 3.2s ease-in-out infinite;
+}
+
+.bead-bridge {
+  grid-row: 1;
+  align-self: stretch;
+  /* Start and end over the centre of each half. */
+  margin: 0 0.42em -2px;
+  pointer-events: none;
+}
+.bead-bridge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bead-bridge path {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.bead-bridge.is-target path {
+  stroke: var(--earth);
+}
+
+.card-caption {
+  margin: 28px 0 0;
+  font-size: 28px;
+  color: var(--ink-soft);
+}
+.card-caption-spelling {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.card-play-slot {
+  min-height: 64px;
+  margin-top: 24px;
+}
+
+.card-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 0 28px 0 22px;
+  border: var(--line) solid var(--moss);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--moss);
+  font-size: 28px;
+  cursor: pointer;
+  transition: background-color var(--slow) var(--ease);
+}
+.card-play:hover {
+  background: rgba(85, 102, 63, 0.08);
+}
+.card-play svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes card-open {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+@keyframes glow {
+  50% {
+    box-shadow: 0 0 0.32em rgba(196, 154, 60, 0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Plant view ---------- */
+
+#app {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.plant-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.plant-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px 0;
+  min-height: 72px;
+}
+
+.plant-title {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-weight: 500;
+}
+.plant-phoneme {
+  font-size: 44px;
+  font-variation-settings: 'opsz' 144;
+}
+.plant-label {
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--u) * 1000);
+  height: calc(var(--u) * 1000);
+  transform-origin: 0 0;
+  transition: transform 800ms var(--ease);
+  will-change: transform;
+}
+
+.drawing,
+.hits {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.drawing {
+  overflow: visible;
+}
+
+/* Drawing: ink lines on paper. */
+.stem-body {
+  fill: #6a7a4f;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+.branch-line {
+  fill: none;
+  stroke: #6a7a4f;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.leaf-blade {
+  fill: #a7b48c;
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+.leaf-rib {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+.bud-body,
+.petal {
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+.bud-sepal {
+  fill: none;
+  stroke: #55663f;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.flower-eye {
+  fill: #8a6a2a;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.flower-dot {
+  fill: #f3e2b0;
+}
+.pedicel {
+  fill: none;
+  stroke: #6a7a4f;
+  stroke-width: 3;
+  /* Square ends: round caps would leave a dot while the stalk is hidden. */
+  stroke-linecap: butt;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.soil-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.soil-hatch {
+  fill: none;
+  stroke: var(--earth);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+/* Branch states. */
+.branch {
+  transition: opacity 600ms var(--ease);
+}
+.branch.is-dim {
+  opacity: 0.22;
+}
+.bud {
+  transition: opacity 400ms var(--ease);
+}
+.branch.is-open .bud {
+  opacity: 0;
+}
+
+/* Flowers open from the tip: stalk grows, then the head unfolds. */
+.bloom {
+  transform: scale(0) rotate(-30deg);
+  transition: transform 700ms var(--ease);
+  transition-delay: calc(80ms * var(--n));
+}
+.branch.is-open .bloom {
+  transform: none;
+  transition-delay: calc(250ms + 80ms * var(--n));
+}
+.branch.is-open .pedicel {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 500ms var(--ease);
+}
+
+/* A leaf moves when its branch is hovered. */
+.leaf {
+  transform-origin: 0 0;
+}
+.branch.is-hover .leaf {
+  animation: sway 2.6s ease-in-out infinite;
+  animation-delay: var(--sway-delay, 0s);
+}
+@keyframes sway {
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+/* Buttons over the drawing. Sizes are in world units via --u. */
+.tag,
+.flower {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tag {
+  display: grid;
+  place-items: center;
+  border: none;
+  background: none;
+  font-size: calc(var(--u) * 46);
+  font-weight: 600;
+  font-variation-settings: 'opsz' 72;
+  line-height: 1;
+}
+/* The visible label is smaller than its hit area. */
+.tag::before {
+  content: '';
+  position: absolute;
+  inset: 18% 8%;
+  background: var(--paper);
+  border: calc(var(--u) * 2) solid var(--ink-soft);
+  border-radius: calc(var(--u) * 14);
+  box-shadow: inset 0 0 0 calc(var(--u) * 4) var(--paper), inset 0 0 0 calc(var(--u) * 5.5) var(--colour);
+  z-index: -1;
+  transition: background-color 400ms var(--ease);
+}
+.tag {
+  isolation: isolate;
+}
+.tag:hover::before,
+.tag.is-open::before {
+  background: #fbf7ec;
+}
+.tag.is-open::before {
+  border-color: var(--earth);
+}
+.tag:focus-visible {
+  outline: none;
+}
+.tag:focus-visible::before {
+  outline: 3px solid var(--earth);
+  outline-offset: 3px;
+}
+
+.flower {
+  border: none;
+  background: none;
+  border-radius: calc(var(--u) * 30);
+  /* Fade in through the animation only, so reduced motion still shows the words. */
+  animation: word-in 500ms var(--ease) both;
+  animation-delay: calc(450ms + 80ms * var(--n));
+}
+.flower-word {
+  position: absolute;
+  white-space: nowrap;
+  font-size: calc(var(--u) * 34);
+  line-height: 1.1;
+  padding: calc(var(--u) * 6) calc(var(--u) * 4);
+  color: var(--ink);
+  text-shadow: 0 0 4px var(--paper), 0 0 2px var(--paper);
+}
+.flower:hover .flower-word {
+  text-decoration: underline;
+  text-decoration-color: var(--sage);
+  text-underline-offset: 0.15em;
+}
+.flower:focus-visible {
+  outline-offset: 0;
+}
+@keyframes word-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .plant-head {
+    padding: 12px 16px 0;
+    min-height: 60px;
+  }
+  .plant-phoneme {
+    font-size: 36px;
+  }
+  .plant-label {
+    font-size: 18px;
+  }
+}
+
+/* ---------- Parchment ground ---------- */
+
+body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 255, 255, 0.45), transparent 55%),
+    radial-gradient(ellipse at 85% 80%, rgba(170, 140, 90, 0.10), transparent 60%),
+    radial-gradient(ellipse at 50% 120%, rgba(138, 106, 72, 0.12), transparent 50%);
+  background-attachment: fixed;
+}
+
+/* ---------- Garden ---------- */
+
+.garden {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: auto;
+}
+
+.garden-head {
+  padding: 28px 32px 0;
+  text-align: center;
+}
+.garden-head h1 {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 144;
+  letter-spacing: 0.01em;
+}
+.garden-head p {
+  margin: 4px 0 0;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.garden-bed {
+  flex: 1;
+  display: grid;
+  grid-template-columns: var(--cols);
+  align-content: center;
+  /* Slots line up on their bottoms; with equal label blocks, soil lines meet. */
+  align-items: end;
+  gap: 0;
+  margin: 0 auto;
+  padding: 16px 24px 32px;
+  width: min(100%, 1400px);
+  list-style: none;
+}
+
+.garden-slot {
+  min-width: 0;
+}
+
+.garden-plant {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: center;
+  touch-action: manipulation;
+}
+button.garden-plant {
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.garden-drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 860 / 790;
+  overflow: visible;
+}
+
+.seedling-stem {
+  fill: none;
+  stroke: #6a7a4f;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+/* Hover: the grown plant's leaves move. */
+button.garden-plant:hover .leaf {
+  animation: sway 2.6s ease-in-out infinite;
+  animation-delay: var(--sway-delay, 0s);
+}
+
+/* The sound, written in the soil like a plant marker. */
+.garden-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 112px;
+  padding: 18px 4px 0;
+  gap: 2px;
+}
+.garden-phoneme {
+  font-size: 34px;
+  font-weight: 600;
+  font-variation-settings: 'opsz' 72;
+  line-height: 1.1;
+}
+.garden-label {
+  font-size: 18px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.garden-soon {
+  margin-top: 4px;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: var(--earth);
+}
+.is-growing .garden-phoneme {
+  color: var(--ink-soft);
+}
+
+/* The ready plant stands out: a little larger, in front of its neighbours. */
+.garden-slot.is-ready {
+  position: relative;
+  z-index: 1;
+}
+button.garden-plant:hover .garden-phoneme {
+  text-decoration: underline;
+  text-decoration-color: var(--sage);
+  text-underline-offset: 0.15em;
+}
+
+/* Narrow screens: two rows of three. */
+@media (max-width: 760px), (orientation: portrait) and (max-width: 900px) {
+  .garden-bed {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 24px;
+    padding: 8px 12px 24px;
+  }
+  .garden-head h1 {
+    font-size: 38px;
+  }
+  .garden-head p {
+    font-size: 18px;
+  }
+  .garden-phoneme {
+    font-size: 28px;
+  }
+  .garden-label {
+    font-size: 15px;
+  }
+  .garden-soon {
+    font-size: 12px;
+  }
+  .garden-marker {
+    height: 96px;
+    padding-top: 12px;
+  }
+}
+
+/* ---------- Back to the garden ---------- */
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 52px;
+  padding: 0 18px 0 8px;
+  border: var(--line) solid var(--ink-soft);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.back svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.back:hover {
+  background: rgba(85, 102, 63, 0.08);
+}
+
+/* ---------- Plant entrance: branches spread out from the stem ---------- */
+
+.plant-view.is-entering .branch {
+  transform-box: view-box;
+  transform-origin: 500px 900px;
+  animation: branches-separate 1100ms var(--ease) both;
+}
+.plant-view.is-entering .tag {
+  animation: fade-in 500ms var(--ease) 700ms both;
+}
+.plant-view.is-entering .drawing {
+  animation: fade-in 400ms var(--ease) both;
+}
+@keyframes branches-separate {
+  from {
+    transform: scaleX(0.12);
+  }
+}
+
+/* ---------- "Which branch?" ---------- */
+
+.sort-leaf {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 18px 0 12px;
+  border: var(--line) solid var(--moss);
+  border-radius: 999px 999px 999px 8px;
+  background: var(--paper);
+  color: var(--moss);
+  font-size: 22px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sort-leaf svg {
+  width: 30px;
+  height: 30px;
+  transition: transform var(--slow) var(--ease);
+}
+.sort-leaf:hover svg {
+  transform: rotate(-12deg);
+}
+.sort-leaf-blade {
+  fill: #a7b48c;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.sort-leaf-rib {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.sort-panel {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'word actions' 'message actions';
+  align-items: center;
+  gap: 4px 24px;
+  padding: 16px 24px 20px;
+  border-top: var(--line) solid var(--sage);
+  background: rgba(243, 238, 226, 0.92);
+  animation: fade-in var(--slow) var(--ease);
+}
+.sort-word-row {
+  grid-area: word;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 84px;
+}
+.sort-word {
+  font-size: 64px;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 144;
+  line-height: 1;
+}
+.sort-word.has-beads .beads {
+  font-size: 56px;
+}
+.sort-message {
+  grid-area: message;
+  margin: 0;
+  font-size: 26px;
+  color: var(--ink-soft);
+}
+.sort-actions {
+  grid-area: actions;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sort-play,
+.sort-next,
+.sort-done {
+  min-height: 52px;
+  padding: 0 22px;
+  border: var(--line) solid var(--moss);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--moss);
+  font-size: 22px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.sort-next {
+  background: var(--moss);
+  color: var(--paper);
+}
+.sort-done {
+  border-color: var(--ink-soft);
+  color: var(--ink-soft);
+}
+
+/* The word's flower on the opened branch. */
+.flower.is-chosen::before {
+  content: '';
+  position: absolute;
+  inset: 2%;
+  border-radius: 50%;
+  border: calc(var(--u) * 3) solid var(--earth);
+  box-shadow: 0 0 calc(var(--u) * 24) rgba(196, 154, 60, 0.55);
+  animation: glow-ring 3.2s ease-in-out infinite;
+}
+.flower.is-chosen .flower-word {
+  font-weight: 600;
+}
+@keyframes glow-ring {
+  50% {
+    box-shadow: 0 0 calc(var(--u) * 36) rgba(196, 154, 60, 0.75);
+  }
+}
+
+@media (max-width: 640px) {
+  .sort-panel {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'word' 'message' 'actions';
+    padding: 12px 16px 16px;
+  }
+  .sort-actions {
+    flex-direction: row;
+  }
+  .sort-word {
+    font-size: 48px;
+  }
+  .sort-word.has-beads .beads {
+    font-size: 44px;
+  }
+  .sort-message {
+    font-size: 22px;
+  }
+  .sort-leaf {
+    right: 12px;
+    bottom: 12px;
+    font-size: 19px;
+  }
+}

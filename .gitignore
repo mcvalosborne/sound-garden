@@ -1,0 +1,8 @@
+node_modules
+dist
+audit-report.md
+test-results
+playwright-report
+.env
+.env.*
+audio-samples

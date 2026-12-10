@@ -1,0 +1,281 @@
+{
+  "id": "ai",
+  "phoneme": "/ai/",
+  "label": "ai as in rain",
+  "status": "ready",
+  "branches": [
+    {
+      "grapheme": "ai",
+      "words": [
+        {
+          "word": "rain",
+          "segments": [
+            { "idx": [0], "phoneme": "/r/" },
+            { "idx": [1, 2], "phoneme": "/ai/", "target": true },
+            { "idx": [3], "phoneme": "/n/" }
+          ]
+        },
+        {
+          "word": "train",
+          "segments": [
+            { "idx": [0], "phoneme": "/t/" },
+            { "idx": [1], "phoneme": "/r/" },
+            { "idx": [2, 3], "phoneme": "/ai/", "target": true },
+            { "idx": [4], "phoneme": "/n/" }
+          ]
+        },
+        {
+          "word": "paint",
+          "segments": [
+            { "idx": [0], "phoneme": "/p/" },
+            { "idx": [1, 2], "phoneme": "/ai/", "target": true },
+            { "idx": [3], "phoneme": "/n/" },
+            { "idx": [4], "phoneme": "/t/" }
+          ]
+        },
+        {
+          "word": "snail",
+          "segments": [
+            { "idx": [0], "phoneme": "/s/" },
+            { "idx": [1], "phoneme": "/n/" },
+            { "idx": [2, 3], "phoneme": "/ai/", "target": true },
+            { "idx": [4], "phoneme": "/l/" }
+          ]
+        },
+        {
+          "word": "wait",
+          "segments": [
+            { "idx": [0], "phoneme": "/w/" },
+            { "idx": [1, 2], "phoneme": "/ai/", "target": true },
+            { "idx": [3], "phoneme": "/t/" }
+          ]
+        },
+        {
+          "word": "tail",
+          "segments": [
+            { "idx": [0], "phoneme": "/t/" },
+            { "idx": [1, 2], "phoneme": "/ai/", "target": true },
+            { "idx": [3], "phoneme": "/l/" }
+          ]
+        },
+        {
+          "word": "chain",
+          "segments": [
+            { "idx": [0, 1], "phoneme": "/ch/" },
+            { "idx": [2, 3], "phoneme": "/ai/", "target": true },
+            { "idx": [4], "phoneme": "/n/" }
+          ]
+        },
+        {
+          "word": "sail",
+          "segments": [
+            { "idx": [0], "phoneme": "/s/" },
+            { "idx": [1, 2], "phoneme": "/ai/", "target": true },
+            { "idx": [3], "phoneme": "/l/" }
+          ]
+        }
+      ]
+    },
+    {
+      "grapheme": "ay",
+      "words": [
+        {
+          "word": "play",
+          "segments": [
+            { "idx": [0], "phoneme": "/p/" },
+            { "idx": [1], "phoneme": "/l/" },
+            { "idx": [2, 3], "phoneme": "/ai/", "target": true }
+          ]
+        },
+        {
+          "word": "day",
+          "segments": [
+            { "idx": [0], "phoneme": "/d/" },
+            { "idx": [1, 2], "phoneme": "/ai/", "target": true }
+          ]
+        },
+        {
+          "word": "stay",
+          "segments": [
+            { "idx": [0], "phoneme": "/s/" },
+            { "idx": [1], "phoneme": "/t/" },
+            { "idx": [2, 3], "phoneme": "/ai/", "target": true }
+          ]
+        },
+        {
+          "word": "tray",
+          "segments": [
+            { "idx": [0], "phoneme": "/t/" },
+            { "idx": [1], "phoneme": "/r/" },
+            { "idx": [2, 3], "phoneme": "/ai/", "target": true }
+          ]
+        },
+        {
+          "word": "spray",
+          "segments": [
+            { "idx": [0], "phoneme": "/s/" },
+            { "idx": [1], "phoneme": "/p/" },
+            { "idx": [2], "phoneme": "/r/" },
+            { "idx": [3, 4], "phoneme": "/ai/", "target": true }
+          ]
+        },
+        {
+          "word": "say",
+          "segments": [
+            { "idx": [0], "phoneme": "/s/" },
+            { "idx": [1, 2], "phoneme": "/ai/", "target": true }
+          ]
+        },
+        {
+          "word": "May",
+          "segments": [
+            { "idx": [0], "phoneme": "/m/" },
+            { "idx": [1, 2], "phoneme": "/ai/", "target": true }
+          ]
+        }
+      ]
+    },
+    {
+      "grapheme": "a_e",
+      "words": [
+        {
+          "word": "cake",
+          "segments": [
+            { "idx": [0], "phoneme": "/k/" },
+            { "idx": [1, 3], "phoneme": "/ai/", "target": true },
+            { "idx": [2], "phoneme": "/k/" }
+          ]
+        },
+        {
+          "word": "make",
+          "segments": [
+            { "idx": [0], "phoneme": "/m/" },
+            { "idx": [1, 3], "phoneme": "/ai/", "target": true },
+            { "idx": [2], "phoneme": "/k/" }
+          ]
+        },
+        {
+          "word": "snake",
+          "segments": [
+            { "idx": [0], "phoneme": "/s/" },
+            { "idx": [1], "phoneme": "/n/" },
+            { "idx": [2, 4], "phoneme": "/ai/", "target": true },
+            { "idx": [3], "phoneme": "/k/" }
+          ]
+        },
+        {
+          "word": "plate",
+          "segments": [
+            { "idx": [0], "phoneme": "/p/" },
+            { "idx": [1], "phoneme": "/l/" },
+            { "idx": [2, 4], "phoneme": "/ai/", "target": true },
+            { "idx": [3], "phoneme": "/t/" }
+          ]
+        },
+        {
+          "word": "game",
+          "segments": [
+            { "idx": [0], "phoneme": "/g/" },
+            { "idx": [1, 3], "phoneme": "/ai/", "target": true },
+            { "idx": [2], "phoneme": "/m/" }
+          ]
+        },
+        {
+          "word": "gate",
+          "segments": [
+            { "idx": [0], "phoneme": "/g/" },
+            { "idx": [1, 3], "phoneme": "/ai/", "target": true },
+            { "idx": [2], "phoneme": "/t/" }
+          ]
+        },
+        {
+          "word": "name",
+          "segments": [
+            { "idx": [0], "phoneme": "/n/" },
+            { "idx": [1, 3], "phoneme": "/ai/", "target": true },
+            { "idx": [2], "phoneme": "/m/" }
+          ]
+        },
+        {
+          "word": "wave",
+          "segments": [
+            { "idx": [0], "phoneme": "/w/" },
+            { "idx": [1, 3], "phoneme": "/ai/", "target": true },
+            { "idx": [2], "phoneme": "/v/" }
+          ]
+        }
+      ]
+    },
+    {
+      "grapheme": "eigh",
+      "words": [
+        {
+          "word": "eight",
+          "segments": [
+            { "idx": [0, 1, 2, 3], "phoneme": "/ai/", "target": true },
+            { "idx": [4], "phoneme": "/t/" }
+          ]
+        },
+        {
+          "word": "weigh",
+          "segments": [
+            { "idx": [0], "phoneme": "/w/" },
+            { "idx": [1, 2, 3, 4], "phoneme": "/ai/", "target": true }
+          ]
+        },
+        {
+          "word": "sleigh",
+          "segments": [
+            { "idx": [0], "phoneme": "/s/" },
+            { "idx": [1], "phoneme": "/l/" },
+            { "idx": [2, 3, 4, 5], "phoneme": "/ai/", "target": true }
+          ]
+        },
+        {
+          "word": "weight",
+          "segments": [
+            { "idx": [0], "phoneme": "/w/" },
+            { "idx": [1, 2, 3, 4], "phoneme": "/ai/", "target": true },
+            { "idx": [5], "phoneme": "/t/" }
+          ]
+        }
+      ]
+    },
+    {
+      "grapheme": "ey",
+      "words": [
+        {
+          "word": "they",
+          "segments": [
+            { "idx": [0, 1], "phoneme": "/th/" },
+            { "idx": [2, 3], "phoneme": "/ai/", "target": true }
+          ]
+        },
+        {
+          "word": "grey",
+          "segments": [
+            { "idx": [0], "phoneme": "/g/" },
+            { "idx": [1], "phoneme": "/r/" },
+            { "idx": [2, 3], "phoneme": "/ai/", "target": true }
+          ]
+        },
+        {
+          "word": "prey",
+          "segments": [
+            { "idx": [0], "phoneme": "/p/" },
+            { "idx": [1], "phoneme": "/r/" },
+            { "idx": [2, 3], "phoneme": "/ai/", "target": true }
+          ]
+        },
+        {
+          "word": "obey",
+          "segments": [
+            { "idx": [0], "phoneme": "schwa" },
+            { "idx": [1], "phoneme": "/b/" },
+            { "idx": [2, 3], "phoneme": "/ai/", "target": true }
+          ]
+        }
+      ]
+    }
+  ]
+}

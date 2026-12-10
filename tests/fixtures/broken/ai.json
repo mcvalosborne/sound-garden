@@ -1,0 +1,56 @@
+{
+  "id": "ai",
+  "phoneme": "/ai/",
+  "label": "Deliberately broken: every word here breaks one rule",
+  "status": "ready",
+  "branches": [
+    {
+      "grapheme": "a_e",
+      "words": [
+        {
+          "word": "cake",
+          "segments": [
+            { "idx": [0], "phoneme": "/k/" },
+            { "idx": [1, 3], "phoneme": "/ai/", "target": true }
+          ]
+        },
+        {
+          "word": "make",
+          "segments": [
+            { "idx": [0], "phoneme": "/m/" },
+            { "idx": [1, 2], "phoneme": "/ai/", "target": true },
+            { "idx": [2, 3], "phoneme": "/k/" }
+          ]
+        },
+        {
+          "word": "game",
+          "segments": [
+            { "idx": [0], "phoneme": "/g/" },
+            { "idx": [1, 3], "phoneme": "/ai/" },
+            { "idx": [2], "phoneme": "/m/" }
+          ]
+        },
+        {
+          "word": "ox",
+          "segments": [
+            { "idx": [0], "phoneme": "/o/" },
+            { "idx": [1], "phoneme": "/ks/", "target": true }
+          ]
+        }
+      ]
+    },
+    {
+      "grapheme": "ai",
+      "words": [
+        {
+          "word": "cake",
+          "segments": [
+            { "idx": [0], "phoneme": "/k/" },
+            { "idx": [1, 3], "phoneme": "/ai/", "target": true },
+            { "idx": [2], "phoneme": "/k/" }
+          ]
+        }
+      ]
+    }
+  ]
+}
