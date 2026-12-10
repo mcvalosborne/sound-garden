@@ -9,9 +9,21 @@
  * labelled with its own sound, and one sentence says which sound each has.
  * Right and wrong taps show the same thing: no score, no failure state, no
  * praise, no sound effect.
+ *
+ * Narration: when a round starts, a recorded voice reads the question,
+ * lighting up each word as it is spoken, then reads the three words in turn,
+ * lighting up each one. "Listen again" repeats it. Any tap stops it.
  */
-import { browserEnv, prepareWord, type AudioEnv } from "./audio.ts";
+import { browserEnv, clipUrl, prepareWord, type AudioEnv } from "./audio.ts";
 import type { Plant, Word } from "./data/types.ts";
+import {
+  exampleWord,
+  oddPromptText,
+  promptUrl,
+  promptWords,
+  type PromptTimings,
+} from "./narration.ts";
+import { createNarrator, type NarrationStep } from "./narrator.ts";
 import type { PlantView } from "./plant.ts";
 import { renderBeads } from "./wordcard.ts";
 
@@ -147,8 +159,14 @@ export function attachOddOneOut(
   panel.setAttribute("aria-label", "Odd one out");
   panel.hidden = true;
 
+  const promptRow = document.createElement("div");
+  promptRow.className = "odd-prompt-row";
   const prompt = document.createElement("p");
   prompt.className = "odd-prompt";
+  const listen = button("odd-listen", "");
+  listen.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="odd-listen-cone" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="odd-listen-wave" d="M15 9a4 4 0 0 1 0 6M17.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Listen again</span>';
+  promptRow.append(prompt, listen);
   const cards = document.createElement("div");
   cards.className = "odd-cards";
   const message = document.createElement("p");
@@ -159,17 +177,66 @@ export function attachOddOneOut(
   const nextBtn = button("odd-next", "Next words");
   const done = button("odd-done", "Done");
   actions.append(nextBtn, done);
-  panel.append(prompt, cards, message, actions);
+  panel.append(promptRow, cards, message, actions);
   view.element.append(panel);
 
   let round: OddRound | null = null;
   let answered = false;
   let choices: HTMLButtonElement[] = [];
+  let promptSpans: HTMLElement[] = [];
+
+  // The spoken question and its word timings. The timings are loaded now,
+  // because narration has to start inside the tap, with nothing to wait for.
+  const narrator = createNarrator();
+  const promptText = oddPromptText(plant);
+  const promptBase = promptUrl(env.baseUrl, env.voice, `odd-${plant.id}`);
+  let timings: PromptTimings | null = null;
+  fetch(`${promptBase}.json`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((t: PromptTimings | null) => {
+      if (t && t.text === promptText) timings = t;
+    })
+    .catch(() => {});
+
+  function narrate() {
+    if (!round) return;
+    const steps: NarrationStep[] = [];
+    if (timings) {
+      steps.push({
+        src: `${promptBase}.mp3`,
+        words: timings.words,
+        onWord: (i) => promptSpans.forEach((s, j) => s.classList.toggle("is-reading", j === i)),
+      });
+    }
+    round.items.forEach((item, i) => {
+      steps.push({
+        src: clipUrl(env.baseUrl, env.voice, wordOf(item).word),
+        onStart: () => choices[i]?.classList.add("is-reading"),
+        onEnd: () => choices[i]?.classList.remove("is-reading"),
+      });
+    });
+    panel.classList.add("is-narrating");
+    narrator.play(steps).finally(() => {
+      if (!narrator.playing) panel.classList.remove("is-narrating");
+    });
+  }
+
+  function quiet() {
+    narrator.stop();
+    panel.classList.remove("is-narrating");
+  }
 
   function show(r: OddRound) {
     round = r;
     answered = false;
-    prompt.textContent = `Two words have the ${plant.phoneme} sound. Which one doesn't?`;
+    const example = exampleWord(plant);
+    promptSpans = promptWords(promptText).map((w) => {
+      const span = document.createElement(w.replace(/\W/g, "") === example ? "strong" : "span");
+      span.className = "odd-prompt-word";
+      span.textContent = w;
+      return span;
+    });
+    prompt.replaceChildren(...promptSpans.flatMap((s, i) => (i ? [document.createTextNode(" "), s] : [s])));
     message.textContent = "";
     nextBtn.hidden = true;
     panel.dataset.odd = wordOf(r.items[r.odd]).word;
@@ -180,14 +247,20 @@ export function attachOddOneOut(
         const card = document.createElement("div");
         card.className = "odd-card";
         const choose = button("odd-word", word.word);
-        choose.addEventListener("click", () => answer(i));
+        choose.addEventListener("click", () => {
+          quiet();
+          answer(i);
+        });
         choices.push(choose);
         const hear = button("odd-hear", "Hear it");
         hear.setAttribute("aria-label", `Hear ${word.word}`);
         hear.hidden = true;
         prepareWord(word.word, env).then((speaker) => {
           if (round !== r || speaker.kind === "none") return;
-          hear.addEventListener("click", () => speaker.play());
+          hear.addEventListener("click", () => {
+            quiet();
+            speaker.play();
+          });
           hear.hidden = false;
         });
         const sound = document.createElement("span");
@@ -232,10 +305,12 @@ export function attachOddOneOut(
     panel.hidden = false;
     document.addEventListener("keydown", onKey, true);
     show(next());
+    narrate();
     choices[0]?.focus({ preventScroll: true });
   }
 
   function stop() {
+    quiet();
     view.element.classList.remove("is-odd");
     document.removeEventListener("keydown", onKey, true);
     panel.hidden = true;
@@ -253,13 +328,16 @@ export function attachOddOneOut(
 
   open.addEventListener("click", start);
   done.addEventListener("click", stop);
+  listen.addEventListener("click", narrate);
   nextBtn.addEventListener("click", () => {
     show(next());
+    narrate();
     choices[0]?.focus({ preventScroll: true });
   });
 
   return {
     destroy() {
+      quiet();
       document.removeEventListener("keydown", onKey, true);
       open.remove();
       panel.remove();

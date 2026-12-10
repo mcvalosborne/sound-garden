@@ -1,0 +1,61 @@
+{
+  "text": "Two of these words have the sound you hear in rain. Which one doesn't?",
+  "words": [
+    {
+      "start": 0,
+      "end": 0.24
+    },
+    {
+      "start": 0.32,
+      "end": 0.4
+    },
+    {
+      "start": 0.52,
+      "end": 0.64
+    },
+    {
+      "start": 0.72,
+      "end": 1.04
+    },
+    {
+      "start": 1.12,
+      "end": 1.28
+    },
+    {
+      "start": 1.36,
+      "end": 1.44
+    },
+    {
+      "start": 1.6,
+      "end": 1.76
+    },
+    {
+      "start": 1.84,
+      "end": 1.92
+    },
+    {
+      "start": 2,
+      "end": 2.32
+    },
+    {
+      "start": 2.4,
+      "end": 2.48
+    },
+    {
+      "start": 2.64,
+      "end": 3.4
+    },
+    {
+      "start": 3.68,
+      "end": 3.84
+    },
+    {
+      "start": 3.92,
+      "end": 4.08
+    },
+    {
+      "start": 4.24,
+      "end": 5.04
+    }
+  ]
+}

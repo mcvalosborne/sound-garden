@@ -6,15 +6,19 @@
  *   npm run voice -- voices                  list British pre-made voices
  *   npm run voice -- samples [voiceId ...]   a few test words per voice, to compare
  *   npm run voice -- words [lily george]     every word, into public/audio/<voice>/
+ *   npm run voice -- prompts [lily george]   spoken questions + word timings, into public/audio/<voice>/prompts/
  *
  * The key comes from .env (ELEVENLABS_API_KEY), loaded by `node --env-file`.
- * Whole words only: the script refuses any text that is not a word in the
- * plant data, so it can never make an isolated phoneme.
+ * Whole words only: word clips must be words in the plant data, and prompts
+ * come from src/narration.ts and may not contain a "/", so the script can
+ * never make an isolated phoneme.
  */
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
+import type { Plant } from "../src/data/types.ts";
+import { oddPromptText, wordTimings, type PromptTimings } from "../src/narration.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const MODEL = "eleven_v4";
@@ -127,6 +131,45 @@ if (command === "voices") {
 <table>${rows.join("\n")}</table>`,
   );
   console.log(`\nOpen ${join(outDir, "index.html")} to compare.`);
+} else if (command === "prompts") {
+  const force = args.includes("--force");
+  const named = args.filter((a) => a !== "--force");
+  const names = named.length ? named : Object.keys(APP_VOICES);
+  const dir = join(root, "src/data/plants");
+  const ready = readdirSync(dir)
+    .filter((f) => f.endsWith(".json"))
+    .sort()
+    .map((f) => JSON.parse(readFileSync(join(dir, f), "utf8")) as Plant)
+    .filter((p) => p.status === "ready");
+  for (const name of names) {
+    const voiceId = APP_VOICES[name];
+    if (!voiceId) throw new Error(`Unknown voice "${name}". Known: ${Object.keys(APP_VOICES).join(", ")}`);
+    const outDir = join(root, "public/audio", name, "prompts");
+    mkdirSync(outDir, { recursive: true });
+    for (const plant of ready) {
+      const base = join(outDir, `odd-${plant.id}`);
+      if (!force && existsSync(`${base}.mp3`) && existsSync(`${base}.json`)) continue;
+      const text = oddPromptText(plant);
+      if (text.includes("/")) throw new Error(`Prompt names a sound on its own: ${text}`);
+      const res = await client.textToSpeech.convertWithTimestamps(voiceId, {
+        text,
+        modelId: MODEL,
+        languageCode: "en",
+        outputFormat: FORMAT,
+        voiceSettings: VOICE_SETTINGS,
+      });
+      const a = res.alignment;
+      if (!a) throw new Error("No timings returned");
+      const timings: PromptTimings = {
+        text,
+        words: wordTimings(text, a.characters, a.characterStartTimesSeconds, a.characterEndTimesSeconds),
+      };
+      const bytes = Buffer.from(res.audioBase64, "base64");
+      writeFileSync(`${base}.mp3`, bytes);
+      writeFileSync(`${base}.json`, JSON.stringify(timings, null, 2) + "\n");
+      console.log(`${name}: odd-${plant.id} (${Math.round(bytes.length / 1024)} KB) "${text}"`);
+    }
+  }
 } else if (command === "words") {
   // Named voices the app can use: one folder each under public/audio/.
   // Keep in step with VOICES in src/audio.ts.

@@ -25,3 +25,14 @@ This needs `ELEVENLABS_API_KEY` in `.env` (gitignored). Then open `audio-samples
 - Southern British English, calm adult voice
 - MP3, 44.1 kHz, 64 kbps, under 30 KB each (the current ones are 6 to 9 KB)
 - No more than about 100 ms of silence before and after the word
+
+## Spoken questions
+
+`prompts/odd-<plant>.mp3` in each voice folder is the "Odd one out" question, read aloud when a round starts. `prompts/odd-<plant>.json` holds the time each word starts and ends, so the app can light up each word as it is spoken.
+
+The text comes from `oddPromptText()` in `src/narration.ts`. It never names a sound on its own; it points at the plant's example word ("the sound you hear in rain"). Make them with:
+
+    npm run voice -- prompts           # new plants only
+    npm run voice -- prompts --force   # remake all, e.g. after changing the wording
+
+The app checks the JSON's text against the current wording and skips word highlighting if they differ.

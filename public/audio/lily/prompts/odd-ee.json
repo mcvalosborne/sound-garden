@@ -1,0 +1,61 @@
+{
+  "text": "Two of these words have the sound you hear in tree. Which one doesn't?",
+  "words": [
+    {
+      "start": 0,
+      "end": 0.24
+    },
+    {
+      "start": 0.32,
+      "end": 0.4
+    },
+    {
+      "start": 0.48,
+      "end": 0.64
+    },
+    {
+      "start": 0.72,
+      "end": 1.12
+    },
+    {
+      "start": 1.2,
+      "end": 1.36
+    },
+    {
+      "start": 1.44,
+      "end": 1.52
+    },
+    {
+      "start": 1.68,
+      "end": 1.84
+    },
+    {
+      "start": 1.92,
+      "end": 2
+    },
+    {
+      "start": 2.08,
+      "end": 2.32
+    },
+    {
+      "start": 2.4,
+      "end": 2.56
+    },
+    {
+      "start": 2.72,
+      "end": 3.68
+    },
+    {
+      "start": 3.76,
+      "end": 3.92
+    },
+    {
+      "start": 4,
+      "end": 4.16
+    },
+    {
+      "start": 4.32,
+      "end": 5.12
+    }
+  ]
+}
