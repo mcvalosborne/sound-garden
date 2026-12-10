@@ -51,3 +51,10 @@ Word clips are in `public/audio/<voice>/`. See `public/audio/README.md` for how 
 ## Deploy
 
 Every push to `main` runs `.github/workflows/deploy.yml`: validate the data, typecheck, unit tests, end-to-end tests, build, then publish to GitHub Pages. If any step fails, nothing is published.
+
+## Changes from the brief
+
+Owner decisions, made after the MVP:
+
+- **2026-12-10: points in "Which branch?".** A right pick plays a soft ding (`public/audio/ding.wav`, made by `scripts/make-ding.ts`) and opens one of ten buds; ten end the round. A wrong pick makes no sound and takes no points away; it shows where the word grows, as before. Nothing is saved between visits. This replaces the brief's "no points" and "same result for right or wrong" rules for this activity only. "Odd one out" still has no score.
+- **2026-12-10: spoken questions.** Both activities read their question aloud in the recorded voice, lighting up each word. Questions never name a sound on its own (the brief's whole-words rule still holds).

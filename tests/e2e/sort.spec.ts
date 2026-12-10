@@ -12,14 +12,18 @@ for (const [spelling, words] of Object.entries({
 const tag = (page: Page, s: string) => page.locator('.tag', { hasText: new RegExp(`^${s}$`) });
 const panel = (page: Page) => page.locator('.sort-panel');
 
+type Log = { played: string[] };
+/** Every clip the page plays, by file name. */
+const played = (page: Page) =>
+  page.evaluate(() => (window as unknown as Log).played.map((src) => src.split('/').pop()!));
+
 async function start(page: Page) {
-  // Count speech calls, so we can prove an answer makes no sound.
   await page.addInitScript(() => {
-    (window as unknown as { spoken: number }).spoken = 0;
-    const real = speechSynthesis.speak.bind(speechSynthesis);
-    speechSynthesis.speak = (u) => {
-      (window as unknown as { spoken: number }).spoken++;
-      real(u);
+    (window as unknown as Log).played = [];
+    const real = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      (window as unknown as Log).played.push(this.src);
+      return real.call(this);
     };
   });
   await page.goto('/#ai');
@@ -32,7 +36,7 @@ async function start(page: Page) {
 async function expectShown(page: Page, word: string, right: string) {
   await expect(tag(page, right)).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('.flower.is-chosen')).toHaveText(word);
-  await expect(page.locator('.sort-message')).toHaveText(`${word} grows on the ${right} branch.`);
+  await expect(page.locator('.sort-message')).toContainText(`${word} grows on the ${right} branch.`);
   await expect(panel(page).locator('.bead.is-target').first()).toBeVisible();
 }
 
@@ -43,27 +47,55 @@ test('the word is shown plain: no beads, no highlighted spelling', async ({ page
   await expect(page.locator('.tag:not([hidden])')).toHaveCount(5);
 });
 
-test('a wrong tap gently shows where the word really grows', async ({ page }) => {
-  const { word, right } = await start(page);
-  const wrong = right === 'ey' ? 'ai' : 'ey';
-  await tag(page, wrong).click();
-  await expectShown(page, word, right);
+test('the question is read aloud, each word lighting up as it is spoken', async ({ page }) => {
+  const { word } = await start(page);
+  await expect(page.locator('.sort-message')).toHaveText(`Where does ${word} belong? Drag the word to the right branch.`);
+  await expect(page.locator('.sort-message strong')).toHaveText(word);
+  await expect(page.locator('.sort-prompt-word.is-reading')).toHaveCount(1);
+  expect(await played(page)).toContain(`where-${word.toLowerCase()}.mp3`);
 });
 
-test('a right tap shows exactly the same thing', async ({ page }) => {
+test('a wrong pick shows where the word grows: no sound, no point lost', async ({ page }) => {
+  const { word, right } = await start(page);
+  await tag(page, right === 'ey' ? 'ai' : 'ey').click();
+  await expectShown(page, word, right);
+  await expect(page.locator('.sort-message')).toHaveText(`${word} grows on the ${right} branch.`);
+  await expect(panel(page)).toHaveAttribute('data-points', '0');
+  expect(await played(page)).not.toContain('ding.wav');
+  const text = (await page.locator('body').innerText()).toLowerCase();
+  for (const banned of ['wrong', 'oops', 'try again', 'incorrect'])
+    expect(text, `found "${banned}"`).not.toContain(banned);
+});
+
+test('a right pick dings and opens a bud', async ({ page }) => {
   const { word, right } = await start(page);
   await tag(page, right).click();
   await expectShown(page, word, right);
+  await expect(page.locator('.sort-message')).toHaveText(`Yes! ${word} grows on the ${right} branch.`);
+  await expect(panel(page)).toHaveAttribute('data-points', '1');
+  await expect(page.locator('.sort-bud.is-open')).toHaveCount(1);
+  await expect(page.locator('.sort-bud-count')).toHaveText('1 of 10');
+  expect(await played(page)).toContain('ding.wav');
 });
 
-test('no score, no praise, no failure, no sound effect', async ({ page }) => {
-  const { right } = await start(page);
-  await tag(page, right === 'ey' ? 'ai' : 'ey').click();
-  await expect(page.locator('.sort-next')).toBeVisible();
-  const text = (await page.locator('body').innerText()).toLowerCase();
-  for (const banned of ['score', 'point', 'correct', 'wrong', 'well done', 'yay', 'oops', 'try again', 'star', 'level', 'streak'])
-    expect(text, `found "${banned}"`).not.toContain(banned);
-  expect(await page.evaluate(() => (window as unknown as { spoken: number }).spoken)).toBe(0);
+test('ten right picks finish the round; Next round starts again at 0', async ({ page }) => {
+  await start(page);
+  for (let i = 1; i <= 10; i++) {
+    const word = (await panel(page).getAttribute('data-word'))!;
+    await tag(page, BRANCH_OF[word]).click();
+    await expect(panel(page)).toHaveAttribute('data-points', String(i));
+    if (i < 10) {
+      await expect(page.locator('.sort-next')).toHaveText('Next word');
+      await page.locator('.sort-next').click();
+    }
+  }
+  await expect(panel(page)).toHaveClass(/is-round-done/);
+  await expect(page.locator('.sort-message')).toContainText("That's 10 words on their branches.");
+  await expect(page.locator('.sort-next')).toHaveText('Next round');
+  await page.locator('.sort-next').click();
+  await expect(panel(page)).toHaveAttribute('data-points', '0');
+  await expect(page.locator('.sort-bud.is-open')).toHaveCount(0);
+  await expect(page.locator('.sort-buds')).toHaveAttribute('aria-label', '0 of 10 points, round 2');
 });
 
 test('Next word moves on; Done and Escape leave the activity', async ({ page }) => {
@@ -145,6 +177,9 @@ test.describe('dragging the word onto a branch', () => {
     const { word, right } = await start(page);
     await touchDrag(page, await centre(page, '.sort-chip'), await centre(page, tag(page, right)));
     await expectShown(page, word, right);
+    // Dropping on the right branch counts, and dings, just like a tap.
+    await expect(panel(page)).toHaveAttribute('data-points', '1');
+    expect(await played(page)).toContain('ding.wav');
   });
 
   test('letting go on bare ground glides the word back, with no answer', async ({ page }) => {
@@ -157,7 +192,8 @@ test.describe('dragging the word onto a branch', () => {
     await expect(page.locator('.drag-ghost')).toHaveCount(0);
     await expect(page.locator('.sort-chip')).toHaveText(word);
     await expect(page.locator('.flowers:not([hidden])')).toHaveCount(0);
-    await expect(page.locator('.sort-message')).toHaveText('Which branch does it grow on?');
+    await expect(page.locator('.sort-message')).toHaveText(`Where does ${word} belong? Drag the word to the right branch.`);
+    await expect(panel(page)).toHaveAttribute('data-points', '0');
   });
 
   test('a short press on the word is not a drag', async ({ page }) => {

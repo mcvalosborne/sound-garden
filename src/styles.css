@@ -1168,3 +1168,81 @@ strong.odd-prompt-word {
 .odd-panel.is-narrating .odd-listen {
   opacity: 0.5;
 }
+
+/* ---------- "Which branch?": spoken question and points ---------- */
+
+.sort-prompt-word {
+  margin: 0 -0.08em;
+  padding: 0 0.08em;
+  border-radius: 0.25em;
+  transition: background-color 120ms linear, color 120ms linear;
+}
+strong.sort-prompt-word {
+  color: var(--ink);
+  font-weight: 600;
+}
+.sort-prompt-word.is-reading {
+  background: var(--ochre-wash);
+  color: var(--ink);
+}
+
+/* Ten buds; one opens for each right pick. */
+.sort-buds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  max-width: 260px;
+}
+.sort-bud {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--sage);
+  border-radius: 50% 50% 50% 8%;
+  transform: rotate(-45deg);
+  background: transparent;
+  transition: background-color 300ms var(--ease), border-color 300ms var(--ease);
+}
+.sort-bud.is-open {
+  border-color: var(--earth);
+  background: #c9958a;
+  animation: bud-open 450ms var(--ease);
+}
+@keyframes bud-open {
+  0% {
+    transform: rotate(-45deg) scale(0.6);
+  }
+  60% {
+    transform: rotate(-45deg) scale(1.25);
+  }
+  100% {
+    transform: rotate(-45deg) scale(1);
+  }
+}
+.sort-bud-count {
+  margin-left: 6px;
+  font-size: 18px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+/* All ten open: the buds glow gently. No confetti. */
+.sort-panel.is-round-done .sort-bud.is-open {
+  box-shadow: 0 0 10px rgba(196, 154, 60, 0.6);
+}
+
+@media (max-width: 640px) {
+  .sort-word-row {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+  .sort-buds {
+    margin-left: 0;
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .sort-bud {
+    width: 16px;
+    height: 16px;
+  }
+}

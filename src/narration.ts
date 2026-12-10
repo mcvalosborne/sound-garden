@@ -65,3 +65,15 @@ export function wordAt(words: WordTiming[], t: number): number {
   }
   return -1;
 }
+
+/** The "Which branch?" question for one word. */
+export function sortPromptText(word: string): string {
+  return `Where does ${word} belong? Drag the word to the right branch.`;
+}
+
+/** Word timings for every "Which branch?" question of one plant, by word. */
+export type SortPromptTimings = Record<string, PromptTimings>;
+
+export function sortPromptFile(word: string): string {
+  return `where-${word.toLowerCase()}`;
+}
